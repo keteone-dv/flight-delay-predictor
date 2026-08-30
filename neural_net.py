@@ -12,6 +12,9 @@ carrier_dict = {}
 
 # ---------------- Neural Network Core Functions ----------------
 def make(nx, nz, ny):
+    """Creates the neural network structure by initializing the weight matrices. 
+    It generates random weights for the hidden and output layers. 
+    This ensures the network starts learning from a non-zero state."""
     nn = {
         'nx': nx, 'nz': nz, 'ny': ny,
         'x': [], 'z': [], 'y': [],
@@ -23,9 +26,15 @@ def make(nx, nz, ny):
     return nn
 
 def sigmoid(x):
+    """Acts as the activation function for the neurons. 
+    It maps any input value to a probability between 0 and 1. 
+    This helps the network make clear, non-linear decisions for binary outcomes."""
     return 1.0 / (1.0 + math.exp(-x))
 
 def forward(nn, input_vector):
+    """Propagates input data through the layers to calculate a prediction. 
+    It multiplies inputs by weights and applies the sigmoid function at each stage. 
+    This defines how the network "thinks" about the current input."""
     nn['x'] = input_vector + [-1]
     nn['z'] = []
     for i in range(nn['nz']):
@@ -38,6 +47,9 @@ def forward(nn, input_vector):
         nn['y'].append(sigmoid(sum_val))
 
 def backward(nn, target_vector):
+    """Implements the backpropagation algorithm to learn from errors. 
+    It calculates the difference between predicted and actual results, 
+    then adjusts weights accordingly. This is where the model "improves" itself."""
     nn['dy'] = []
     for i in range(nn['ny']):
         y = nn['y'][i]
@@ -59,12 +71,18 @@ def backward(nn, target_vector):
             nn['wzx'][i][j] += alpha * nn['x'][j] * nn['dz'][i]
 
 def iterate(nn, input_vector, target_vector):
+    """Orchestrates the full learning cycle for a single record. 
+    It triggers the forward pass to predict and then the backward pass to optimize. 
+    This is the primary unit of the training process."""
     forward(nn, input_vector)
     backward(nn, target_vector)
 
 
 # ---------------- Encoding Helpers ----------------
 def one_hot_encode(value, dictionary):
+    """Transforms categorical labels, like airline carriers, 
+    into a binary vector format. Since neural networks only process numbers, 
+    this conversion allows the model to interpret discrete categories effectively."""
     vec = [0] * len(dictionary)
     if value in dictionary:
         vec[dictionary[value]] = 1

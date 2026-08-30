@@ -41,6 +41,9 @@ EXCLUDE_ATTRS = []                           # leave empty to use all 22 feature
 
 def build_sets(file_path, carrier_dict, airport_lookup,
                train_size, test_size, exclude_attrs):
+    """Reads the raw CSV, applies the transformation, 
+    and splits the data into training and testing subsets, 
+     ensuring the model never "sees" the test data during training."""
     patterns = []
     with open(file_path, 'r') as f:
         lines = f.readlines()[1:]
@@ -62,10 +65,14 @@ def build_sets(file_path, carrier_dict, airport_lookup,
 
 
 def get_predicted_class(output_vector):
+    """Interprets the output vector of the neural network and 
+    converts the continuous probability values into a discrete class (0 or 1)."""
     return 0 if output_vector[0] > output_vector[1] else 1
 
 
 def evaluate(net, dataset):
+    """Calculates key performance indicators (Accuracy, Precision, Recall, F1-Score) 
+    by comparing the model's output against actual ground truth labels."""
     TP = TN = FP = FN = 0
     for pattern in dataset:
         forward(net, pattern[0])
@@ -86,6 +93,8 @@ def evaluate(net, dataset):
 
 
 def plot_metrics(history):
+    """Visualizes the training progress using matplotlib, 
+    helping to identify if the model is converging or overfitting over the defined epochs."""
     epochs = range(1, len(history) + 1)
     plt.figure(figsize=(12, 6))
     plt.plot(epochs, [m['accuracy']  for m in history], label='Accuracy',  linewidth=2)
