@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+batch_evaluation_results.xlsx
