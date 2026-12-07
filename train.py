@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 # Fix Windows console encoding
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
+import neural_net
 from neural_net import (
     make, forward, iterate,
     build_dictionaries, translate, compute_input_size
@@ -127,8 +128,9 @@ def save_model(net, carrier_dict, airport_lookup, route_distances,
 
 
 def main():
-    global alpha
-    alpha = LEARNING_RATE
+    # backward() in neural_net reads neural_net.alpha, so the learning rate
+    # has to be set on that module; a global in this file has no effect.
+    neural_net.alpha = LEARNING_RATE
 
     print("=" * 60)
     print("  FLIGHT DELAY NEURAL NETWORK - TRAINING")
